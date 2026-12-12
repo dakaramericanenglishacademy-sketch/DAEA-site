@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Préinscription - Dakar American English Academy</title>
+<style>
+  :root{
+    --navy:#0b2a5b; --red:#c8102e; --light:#f4f6fb; --text:#1c2333; --border:#d5dbe8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--light);color:var(--text);line-height:1.5}
+  header{background:var(--navy);color:#fff;text-align:center;padding:32px 16px 28px;border-bottom:6px solid var(--red)}
+  header h1{margin:0 0 6px;font-size:1.7rem}
+  header .motto{font-style:italic;opacity:.9}
+  .hero{background:#fff;text-align:center;padding:26px 16px;border-bottom:1px solid var(--border)}
+  .hero h2{margin:0 0 8px;font-size:1.9rem;color:var(--red);letter-spacing:.02em}
+  .hero p{margin:0;font-size:1.05rem;color:var(--navy);font-weight:600}
+  @media(max-width:600px){.hero h2{font-size:1.5rem}}
+  main{max-width:760px;margin:24px auto;padding:0 16px 40px}
+  .card{background:#fff;border-radius:12px;padding:22px;margin-bottom:20px;box-shadow:0 2px 10px rgba(11,42,91,.08)}
+  .card h2{margin:0 0 14px;font-size:1.1rem;color:var(--navy);border-left:4px solid var(--red);padding-left:10px}
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .info{background:var(--light);border-radius:8px;padding:12px}
+  .info b{display:block;color:var(--navy);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:600px){.row{grid-template-columns:1fr}}
+  label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
+  .field{margin-bottom:14px}
+  input[type=text],input[type=tel],input[type=email],input[type=date],select,textarea{
+    width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:8px;font-size:1rem;font-family:inherit;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--navy);border-color:var(--navy)}
+  .options{display:flex;flex-wrap:wrap;gap:10px}
+  .option{flex:1 1 150px;position:relative}
+  .option input{position:absolute;opacity:0}
+  .option span{display:block;text-align:center;padding:12px;border:2px solid var(--border);border-radius:8px;cursor:pointer;font-weight:600;transition:.15s}
+  .option small{font-weight:400;font-size:.8rem;color:#55607a}
+  .option input:checked + span{border-color:var(--red);background:#fff1f3;color:var(--red)}
+  .option input:focus-visible + span{outline:2px solid var(--navy)}
+  .note{font-size:.88rem;color:#55607a;margin-top:6px}
+  .hidden{display:none}
+  .error{color:var(--red);font-size:.85rem;margin-top:4px;display:none}
+  .invalid .error{display:block}
+  .invalid input,.invalid select{border-color:var(--red)}
+  .check{display:flex;gap:10px;align-items:flex-start}
+  .check input{margin-top:5px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+  button{flex:1 1 220px;padding:14px 18px;border:0;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;color:#fff}
+  .wa{background:#1fa855}
+  .mail{background:var(--navy)}
+  button:hover{filter:brightness(1.08)}
+  .success{background:#eaf7ee;border:1px solid #1fa855;color:#14633a;padding:14px;border-radius:8px;display:none;margin-top:14px}
+  footer{text-align:center;color:#55607a;font-size:.9rem;padding:0 16px 30px}
+  footer a{color:var(--navy)}
+</style>
+</head>
+<body>
+
+<header>
+  <div style="text-align:left;max-width:760px;margin:0 auto 10px"><a href="index.html" style="color:#fff;font-size:.9rem">← Retour à l'accueil</a></div>
+  <h1>Dakar American English Academy</h1>
+  <div class="motto">DAEA : The Right Step to a Brighter Future</div>
+</header>
+
+<section class="hero">
+  <h2>PARLEZ ANGLAIS EN 4 MOIS</h2>
+  <p>Maîtrisez la prise de parole en public, l'entretien d'embauche et l'intelligence artificielle</p>
+</section>
+
+<main>
+  <section class="card">
+    <h2>Préinscription – Informations sur la formation</h2>
+    <div class="info-grid">
+      <div class="info"><b>Formation</b>Cours d'anglais</div>
+      <div class="info"><b>Durée</b>4 mois</div>
+      <div class="info"><b>Prochaine session</b>12 février 2027</div>
+      <div class="info"><b>Frais d'inscription</b>30 000 FCFA</div>
+      <div class="info"><b>Mensualité</b>30 000 FCFA / mois</div>
+      <div class="info"><b>Lieu (présentiel)</b>Keur Massar, près d'Auchan</div>
+      <div class="info"><b>Horaires (présentiel)</b>Lun, Mer, Ven<br>Jour : 11h-13h · Soir : 19h-21h</div>
+    </div>
+  </section>
+
+  <form id="form" novalidate>
+    <section class="card">
+      <h2>Vos informations</h2>
+      <div class="row">
+        <div class="field"><label for="prenom">Prénom *</label><input type="text" id="prenom" required autocomplete="given-name"><div class="error">Veuillez saisir votre prénom.</div></div>
+        <div class="field"><label for="nom">Nom *</label><input type="text" id="nom" required autocomplete="family-name"><div class="error">Veuillez saisir votre nom.</div></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="naissance">Date de naissance *</label><input type="date" id="naissance" required><div class="error">Veuillez indiquer votre date de naissance.</div></div>
+        <div class="field"><label for="sexe">Sexe *</label>
+          <select id="sexe" required><option value="">-- Choisir --</option><option>Masculin</option><option>Féminin</option></select>
+          <div class="error">Veuillez faire un choix.</div></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="tel">Téléphone (WhatsApp de préférence) *</label><input type="tel" id="tel" placeholder="77 000 00 00" required autocomplete="tel"><div class="error">Numéro invalide (ex : 77 787 01 25).</div></div>
+        <div class="field"><label for="email">Email</label><input type="email" id="email" autocomplete="email"><div class="error">Adresse email invalide.</div></div>
+      </div>
+      <div class="field"><label for="adresse">Ville / Quartier *</label><input type="text" id="adresse" placeholder="Ex : Keur Massar" required><div class="error">Veuillez indiquer votre ville ou quartier.</div></div>
+      <div class="row">
+        <div class="field"><label for="profession">Profession *</label><input type="text" id="profession" placeholder="Ex : Étudiant, Commerçant, Enseignant..." required><div class="error">Veuillez indiquer votre profession.</div></div>
+        <div class="field"><label for="scolaire">Niveau scolaire / académique *</label>
+          <select id="scolaire" required>
+            <option value="">-- Choisir --</option>
+            <option>Aucun</option>
+            <option>BFEM</option>
+            <option>Baccalauréat</option>
+            <option>Licence</option>
+            <option>Master</option>
+            <option>Doctorat</option>
+          </select>
+          <div class="error">Veuillez choisir votre niveau.</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Votre formation</h2>
+
+      <div class="field">
+        <label for="niveau">Niveau visé / voulu *</label>
+        <select id="niveau" required>
+          <option value="">-- Choisir --</option>
+          <option>A1 - Débutant</option>
+          <option>B2 - Intermédiaire</option>
+          <option>C1 - Avancé</option>
+        </select>
+        <div class="error">Veuillez choisir votre niveau.</div>
+      </div>
+
+      <div class="field">
+        <label for="raison">Pourquoi voulez-vous apprendre l'anglais ? *</label>
+        <textarea id="raison" rows="3" placeholder="Ex : travail, études à l'étranger, voyage, projet professionnel..." required></textarea>
+        <div class="error">Veuillez indiquer la raison.</div>
+      </div>
+
+      <div class="field">
+        <label>Mode de cours *</label>
+        <div class="options">
+          <label class="option"><input type="radio" name="mode" value="Présentiel"><span>🏫 En présentiel</span></label>
+          <label class="option"><input type="radio" name="mode" value="En ligne"><span>💻 En ligne</span></label>
+        </div>
+        <div class="error" id="err-mode">Veuillez choisir un mode de cours.</div>
+      </div>
+
+      <div class="field hidden" id="horaire-box">
+        <label>Horaire (présentiel) *</label>
+        <div class="options">
+          <label class="option"><input type="radio" name="horaire" value="Cours du jour (lundi, mercredi, vendredi, 11h-13h)"><span>☀️ Jour<br><small>Lun, Mer, Ven · 11h-13h</small></span></label>
+          <label class="option"><input type="radio" name="horaire" value="Cours du soir (lundi, mercredi, vendredi, 19h-21h)"><span>🌙 Soir<br><small>Lun, Mer, Ven · 19h-21h</small></span></label>
+          <label class="option"><input type="radio" name="horaire" value="Cours du weekend"><span>📅 Weekend<br><small>Horaires à confirmer</small></span></label>
+        </div>
+        <div class="error" id="err-horaire">Veuillez choisir un horaire.</div>
+      </div>
+
+      <div class="field check">
+        <input type="checkbox" id="test">
+        <label for="test" style="font-weight:600">Je souhaite réserver un test de niveau gratuit</label>
+      </div>
+
+      <div class="field">
+        <label for="message">Message ou question (facultatif)</label>
+        <textarea id="message" rows="3"></textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="field check" id="cgu-field">
+        <input type="checkbox" id="cgu" required>
+        <label for="cgu" style="font-weight:400">Je confirme que les informations fournies sont exactes et je souhaite me préinscrire à la session du 12 février 2027. Je comprends que l'inscription (30 000 FCFA) et la mensualité (30 000 FCFA) sont à régler auprès de l'école. *</label>
+      </div>
+      <div class="error" id="err-cgu" style="margin-top:-8px;margin-bottom:10px">Veuillez cocher cette case pour continuer.</div>
+
+      <div class="actions">
+        <button type="button" class="wa" id="btn-wa">Je me préinscris par WhatsApp</button>
+        <button type="button" class="mail" id="btn-mail">Je me préinscris par email</button>
+      </div>
+      <div class="note">Votre demande est envoyée directement à l'école. Notre équipe vous contactera pour confirmer votre inscription.</div>
+      <div class="success" id="success">Merci ! Votre demande est prête. Si l'application ne s'est pas ouverte, appelez-nous au 77 787 01 25 ou au 78 117 63 10.</div>
+    </section>
+  </form>
+</main>
+
+<footer>
+  <strong>Dakar American English Academy</strong><br>
+  Keur Massar, près d'Auchan<br>
+  Tél : <a href="tel:+221777870125">77 787 01 25</a> / <a href="tel:+221781176310">78 117 63 10</a> ·
+  Email : <a href="mailto:dakaramericanenglishacademy@gmail.com">dakaramericanenglishacademy@gmail.com</a>
+</footer>
+
+<script>
+(function(){
+  // ====== CONFIGURATION ======
+  var WHATSAPP_NUMBER = "221777870125";
+  var SCHOOL_EMAIL    = "dakaramericanenglishacademy@gmail.com";
+  var SESSION         = "12 février 2027";
+  // ===========================
+
+  var $ = function(id){ return document.getElementById(id); };
+  var modeRadios = document.querySelectorAll('input[name="mode"]');
+  var horaireRadios = document.querySelectorAll('input[name="horaire"]');
+
+  function checked(name){
+    var el = document.querySelector('input[name="'+name+'"]:checked');
+    return el ? el.value : "";
+  }
+
+  // Afficher les horaires uniquement pour le présentiel
+  modeRadios.forEach(function(r){
+    r.addEventListener("change", function(){
+      var presentiel = checked("mode") === "Présentiel";
+      $("horaire-box").classList.toggle("hidden", !presentiel);
+      if(!presentiel){ horaireRadios.forEach(function(h){ h.checked = false; }); }
+      $("err-mode").style.display = "none";
+    });
+  });
+  horaireRadios.forEach(function(r){
+    r.addEventListener("change", function(){
+      $("err-horaire").style.display = "none";
+    });
+  });
+
+  function setInvalid(id, bad){
+    var f = $(id).closest(".field");
+    if(f) f.classList.toggle("invalid", bad);
+    return bad;
+  }
+
+  function validate(){
+    var bad = false;
+    ["prenom","nom","naissance","sexe","adresse","profession","scolaire","niveau","raison"].forEach(function(id){
+      if(setInvalid(id, !$(id).value.trim())) bad = true;
+    });
+    var tel = $("tel").value.replace(/[\s.\-]/g,"").replace(/^(\+221|00221)/,"");
+    if(setInvalid("tel", !/^(7[0-9]|3[0-9])\d{7}$/.test(tel))) bad = true;
+    var em = $("email").value.trim();
+    if(setInvalid("email", em !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))) bad = true;
+
+    var mode = checked("mode");
+    $("err-mode").style.display = mode ? "none" : "block"; if(!mode) bad = true;
+    if(mode === "Présentiel" && !checked("horaire")){ $("err-horaire").style.display = "block"; bad = true; }
+    if(!$("cgu").checked){ $("err-cgu").style.display = "block"; bad = true; } else { $("err-cgu").style.display = "none"; }
+
+    if(bad){
+      var first = document.querySelector(".invalid, .error[style*='block']");
+      if(first) first.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+    return !bad;
+  }
+
+  function buildMessage(){
+    var d = new Date($("naissance").value);
+    var naissance = isNaN(d) ? $("naissance").value : d.toLocaleDateString("fr-FR");
+    var lignes = [
+      "*NOUVELLE PRÉINSCRIPTION - DAEA*",
+      "Session : " + SESSION,
+      "",
+      "Nom : " + $("nom").value.trim(),
+      "Prénom : " + $("prenom").value.trim(),
+      "Date de naissance : " + naissance,
+      "Sexe : " + $("sexe").value,
+      "Téléphone : " + $("tel").value.trim(),
+      "Email : " + ($("email").value.trim() || "Non renseigné"),
+      "Ville/Quartier : " + $("adresse").value.trim(),
+      "Profession : " + $("profession").value.trim(),
+      "Niveau scolaire/académique : " + $("scolaire").value,
+      "",
+      "Niveau visé : " + $("niveau").value,
+      "Test de niveau gratuit : " + ($("test").checked ? "OUI, je souhaite le réserver" : "Non"),
+      "Raison d'apprendre l'anglais : " + $("raison").value.trim(),
+      "Mode : " + checked("mode")
+    ];
+    if(checked("mode") === "Présentiel"){
+      lignes.push("Horaire : " + checked("horaire"));
+    }
+    if($("message").value.trim()) lignes.push("", "Message : " + $("message").value.trim());
+    return lignes.join("\n");
+  }
+
+  $("btn-wa").addEventListener("click", function(){
+    if(!validate()) return;
+    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(buildMessage()), "_blank");
+    $("success").style.display = "block";
+  });
+
+  $("btn-mail").addEventListener("click", function(){
+    if(!validate()) return;
+    var sujet = "Préinscription DAEA - " + $("prenom").value.trim() + " " + $("nom").value.trim();
+    window.location.href = "mailto:" + SCHOOL_EMAIL + "?subject=" + encodeURIComponent(sujet) +
+                           "&body=" + encodeURIComponent(buildMessage().replace(/\*/g,""));
+    $("success").style.display = "block";
+  });
+
+  // Empêche l'envoi classique du formulaire
+  $("form").addEventListener("submit", function(e){ e.preventDefault(); });
+})();
+</script>
+</body>
+</html>
