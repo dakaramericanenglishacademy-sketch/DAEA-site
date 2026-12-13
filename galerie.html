@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galerie photos – Dakar American English Academy</title>
+<meta name="description" content="Photos de la Dakar American English Academy : nos cours, nos étudiants et nos événements à Keur Massar.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="images/favicon.png">
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="index.html"><img src="images/logo.png" alt="Logo DAEA"><span>DAEA</span></a>
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="apropos.html">À propos</a></li>
+      <li><a href="galerie.html">Galerie</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a class="cta" href="inscription.html">Je me préinscris</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-header">
+  <div class="container">
+    <img class="hero-logo small" src="images/logo.png" alt="Logo DAEA">
+    <div class="motto">DAEA : The Right Step to a Brighter Future</div>
+    <h1>Galerie photos</h1>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <p class="lead">Découvrez la vie de l'école : nos cours, nos étudiants et nos événements. Cliquez sur une photo pour l'agrandir.</p>
+
+    <!--
+      COMMENT AJOUTER VOS PHOTOS :
+      1. Mettez vos photos dans le dossier "images" (jpg, jpeg, png ou webp).
+      2. Copiez un bloc <figure class="photo"> ... </figure> ci-dessous
+         et changez le nom du fichier (src) et la légende (figcaption).
+      Conseil : photos de moins de 500 Ko chacune pour un site rapide.
+    -->
+    <div class="gallery" id="gallery">
+
+      <figure class="photo">
+        <img src="images/photo1.jpg" alt="Salle de cours de la DAEA" loading="lazy">
+        <figcaption>Nos salles de cours</figcaption>
+      </figure>
+
+      <figure class="photo">
+        <img src="images/photo2.jpg" alt="Étudiants pendant un cours d'anglais" loading="lazy">
+        <figcaption>Cours d'anglais en présentiel</figcaption>
+      </figure>
+
+      <figure class="photo">
+        <img src="images/photo3.jpg" alt="Exercice de prise de parole en public" loading="lazy">
+        <figcaption>Prise de parole en public</figcaption>
+      </figure>
+
+      <figure class="photo">
+        <img src="images/photo4.jpg" alt="Simulation d'entretien d'embauche" loading="lazy">
+        <figcaption>Simulation d'entretien d'embauche</figcaption>
+      </figure>
+
+      <figure class="photo">
+        <img src="images/photo5.jpg" alt="Atelier sur l'intelligence artificielle" loading="lazy">
+        <figcaption>Atelier intelligence artificielle</figcaption>
+      </figure>
+
+      <figure class="photo">
+        <img src="images/photo6.jpg" alt="Remise de certificats aux étudiants" loading="lazy">
+        <figcaption>Nos étudiants</figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<section class="gray">
+  <div class="container" style="text-align:center">
+    <h2 style="display:inline-block">Rejoignez-nous</h2>
+    <p class="lead">Prochaine session : 12 février 2027.</p>
+    <a class="btn" href="inscription.html">Je me préinscris</a>
+  </div>
+</section>
+
+<footer>
+  © <span id="annee"></span> Dakar American English Academy – DAEA : The Right Step to a Brighter Future
+</footer>
+
+<!-- Fenêtre d'agrandissement -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lb-close" aria-label="Fermer">×</button>
+  <button class="lb-nav lb-prev" id="lb-prev" aria-label="Photo précédente">‹</button>
+  <img id="lb-img" alt="">
+  <button class="lb-nav lb-next" id="lb-next" aria-label="Photo suivante">›</button>
+  <div class="lb-caption" id="lb-caption"></div>
+</div>
+
+<a class="wa-float" href="https://wa.me/221777870125?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20les%20cours%20d%27anglais." target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+(function(){
+  document.getElementById("annee").textContent = new Date().getFullYear();
+
+  // Photo manquante : on affiche un cadre de remplacement
+  var figures = Array.prototype.slice.call(document.querySelectorAll("#gallery .photo"));
+  figures.forEach(function(f){
+    var img = f.querySelector("img");
+    img.addEventListener("error", function(){ f.classList.add("missing"); });
+  });
+
+  // Agrandissement des photos
+  var lb = document.getElementById("lightbox"),
+      lbImg = document.getElementById("lb-img"),
+      lbCap = document.getElementById("lb-caption"),
+      index = 0;
+
+  function available(){ return figures.filter(function(f){ return !f.classList.contains("missing"); }); }
+
+  function show(i){
+    var list = available();
+    if(!list.length) return;
+    index = (i + list.length) % list.length;
+    var img = list[index].querySelector("img");
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbCap.textContent = list[index].querySelector("figcaption").textContent;
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden","false");
+  }
+  function close(){ lb.classList.remove("open"); lb.setAttribute("aria-hidden","true"); }
+
+  figures.forEach(function(f){
+    f.addEventListener("click", function(){
+      if(f.classList.contains("missing")) return;
+      show(available().indexOf(f));
+    });
+  });
+  document.getElementById("lb-close").addEventListener("click", close);
+  document.getElementById("lb-prev").addEventListener("click", function(){ show(index-1); });
+  document.getElementById("lb-next").addEventListener("click", function(){ show(index+1); });
+  lb.addEventListener("click", function(e){ if(e.target === lb) close(); });
+  document.addEventListener("keydown", function(e){
+    if(!lb.classList.contains("open")) return;
+    if(e.key === "Escape") close();
+    if(e.key === "ArrowLeft") show(index-1);
+    if(e.key === "ArrowRight") show(index+1);
+  });
+})();
+</script>
+</body>
+</html>

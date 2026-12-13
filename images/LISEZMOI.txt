@@ -1,0 +1,4 @@
+Placez ici les photos de la galerie.
+Noms attendus par defaut : photo1.jpg, photo2.jpg, photo3.jpg, photo4.jpg, photo5.jpg, photo6.jpg
+Vous pouvez aussi utiliser vos propres noms de fichiers : modifiez alors galerie.html.
+Conseil : photos de moins de 500 Ko chacune.
