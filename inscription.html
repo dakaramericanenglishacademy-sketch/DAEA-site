@@ -50,10 +50,29 @@
   .mail{background:var(--navy)}
   button:hover{filter:brightness(1.08)}
   .success{background:#eaf7ee;border:1px solid #1fa855;color:#14633a;padding:14px;border-radius:8px;display:none;margin-top:14px}
+  .send{background:var(--red)}
+  button[disabled]{opacity:.6;cursor:wait}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .failure{background:#fff1f3;border:1px solid var(--red);color:#8a0a20;padding:14px;border-radius:8px;display:none;margin-top:14px}
   footer{text-align:center;color:#55607a;font-size:.9rem;padding:0 16px 30px}
   footer a{color:var(--navy)}
+  .socials{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .socials a{background:var(--navy);color:#fff;text-decoration:none;padding:7px 16px;border-radius:999px;font-weight:600;font-size:.9rem}
 </style>
 <link rel="icon" type="image/png" href="images/favicon.png">
+<script src="config.js"></script>
+<meta name="description" content="Préinscrivez-vous à la session du 12 février 2027 et réservez votre test de niveau gratuit.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Dakar American English Academy">
+<meta property="og:title" content="Préinscription – Dakar American English Academy">
+<meta property="og:description" content="Préinscrivez-vous à la session du 12 février 2027 et réservez votre test de niveau gratuit.">
+<meta property="og:url" content="https://daea-academy.github.io/inscription.html">
+<meta property="og:image" content="https://daea-academy.github.io/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dakar American English Academy – Parlez anglais en 4 mois">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
@@ -78,7 +97,7 @@
       <div class="info"><b>Prochaine session</b>12 février 2027</div>
       <div class="info"><b>Frais d'inscription</b>30 000 FCFA</div>
       <div class="info"><b>Mensualité</b>30 000 FCFA / mois</div>
-      <div class="info"><b>Lieu (présentiel)</b>Keur Massar, près d'Auchan</div>
+      <div class="info"><b>Lieu (présentiel)</b>2e étage, immeuble de la polyclinique (Crédit Cash au rez-de-chaussée), Cité Mame Dior, Keur Massar, près d'Auchan</div>
       <div class="info"><b>Horaires (présentiel)</b>Lun, Mer, Ven<br>Jour : 11h-13h · Soir : 19h-21h</div>
     </div>
   </section>
@@ -174,19 +193,22 @@
       </div>
       <div class="error" id="err-cgu" style="margin-top:-8px;margin-bottom:10px">Veuillez cocher cette case pour continuer.</div>
 
+      <div class="hp" aria-hidden="true"><label for="website">Ne pas remplir</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
       <div class="actions">
+        <button type="button" class="send hidden" id="btn-send">Envoyer ma préinscription</button>
         <button type="button" class="wa" id="btn-wa">Je me préinscris par WhatsApp</button>
         <button type="button" class="mail" id="btn-mail">Je me préinscris par email</button>
       </div>
       <div class="note">Votre demande est envoyée directement à l'école. Notre équipe vous contactera pour confirmer votre inscription.</div>
-      <div class="success" id="success">Merci ! Votre demande est prête. Si l'application ne s'est pas ouverte, appelez-nous au 77 787 01 25 ou au 78 117 63 10.</div>
+      <div class="failure" id="failure" role="alert">L'envoi a échoué. Vérifiez votre connexion ou utilisez les boutons WhatsApp / email ci-dessus, ou appelez-nous au 77 787 01 25.</div>
+      <div class="success" id="success" role="status">Merci ! Votre demande est prête. Si l'application ne s'est pas ouverte, appelez-nous au 77 787 01 25 ou au 78 117 63 10.</div>
     </section>
   </form>
 </main>
 
 <footer>
   <strong>Dakar American English Academy</strong><br>
-  Keur Massar, près d'Auchan<br>
+  2e étage, immeuble de la polyclinique (Crédit Cash au rez-de-chaussée), Keur Massar, près d'Auchan<br>
   Tél : <a href="tel:+221777870125">77 787 01 25</a> / <a href="tel:+221781176310">78 117 63 10</a> ·
   Email : <a href="mailto:dakaramericanenglishacademy@gmail.com">dakaramericanenglishacademy@gmail.com</a>
 </footer>
@@ -279,6 +301,48 @@
     if($("message").value.trim()) lignes.push("", "Message : " + $("message").value.trim());
     return lignes.join("\n");
   }
+
+  // ----- Envoi automatique (si formEndpoint est renseigné dans config.js) -----
+  var ENDPOINT = ((window.SITE_CONFIG || {}).formEndpoint || "").trim();
+  if(/^https:\/\//.test(ENDPOINT)) $("btn-send").classList.remove("hidden");
+
+  function collect(){
+    return {
+      prenom: $("prenom").value.trim(), nom: $("nom").value.trim(),
+      naissance: $("naissance").value, sexe: $("sexe").value,
+      telephone: $("tel").value.trim(), email: $("email").value.trim(),
+      quartier: $("adresse").value.trim(), profession: $("profession").value.trim(),
+      niveau_scolaire: $("scolaire").value, niveau_vise: $("niveau").value,
+      test_gratuit: $("test").checked ? "Oui" : "Non",
+      raison: $("raison").value.trim(), mode: checked("mode"),
+      horaire: checked("horaire"), message: $("message").value.trim(),
+      session: SESSION
+    };
+  }
+
+  $("btn-send").addEventListener("click", function(){
+    var btn = $("btn-send");
+    $("failure").style.display = "none";
+    if(!validate()) return;
+    if($("website").value){ $("success").style.display = "block"; return; } // anti-spam
+    var data = collect(), body = new URLSearchParams(data), opts;
+    var isGoogle = ENDPOINT.indexOf("script.google.com") !== -1;
+    if(isGoogle){
+      opts = {method:"POST", mode:"no-cors", body: body};
+    } else {
+      opts = {method:"POST", headers:{"Accept":"application/json","Content-Type":"application/x-www-form-urlencoded"}, body: body};
+    }
+    btn.disabled = true; var txt = btn.textContent; btn.textContent = "Envoi en cours...";
+    fetch(ENDPOINT, opts).then(function(r){
+      if(!isGoogle && !r.ok) throw new Error("http " + r.status);
+      $("success").textContent = "Merci ! Votre préinscription a bien été envoyée. Notre équipe vous contactera très bientôt au " + data.telephone + ".";
+      $("success").style.display = "block";
+      $("form").reset(); $("horaire-box").classList.add("hidden");
+      $("success").scrollIntoView({behavior:"smooth", block:"center"});
+    }).catch(function(){
+      $("failure").style.display = "block";
+    }).then(function(){ btn.disabled = false; btn.textContent = txt; });
+  });
 
   $("btn-wa").addEventListener("click", function(){
     if(!validate()) return;
